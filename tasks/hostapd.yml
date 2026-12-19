@@ -2,13 +2,11 @@
 - name: "Hostapd: Configure {{ fp_hostapd_conf_file }}"
   notify: restart hostapd
   tags: fp_hostapd_conf
-  ansible.builtin.template:
-    src: "{{ fp_hostapd_conf_template }}"
-    dest: "{{ fp_hostapd_conf_file }}"
-    owner: "{{ fp_hostapd_conf_owner }}"
-    group: "{{ fp_hostapd_conf_group }}"
-    mode: "{{ fp_hostapd_conf_mode }}"
-    backup: "{{ fp_backup }}"
+  ansible.builtin.lineinfile:
+    path: "{{ fp_hostapd_conf_file }}"
+    regexp: '^\s*{{ item.key }}\s*=(.*)$'
+    line: '{{ item.key }}={{ item.value }}'
+  loop: "{{ fp_hostapd_conf }}"
 
 - name: "Hostapd: Configure rc.conf"
   tags: fp_hostapd_rcconf

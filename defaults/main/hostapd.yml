@@ -5,6 +5,12 @@ fp_hostapd_enable: false
 fp_hostapd_notify: true
 fp_hostapd_service_task: false
 
+fp_hostapd_conf: []
+#  - key: ssid
+#    value: "{{ fp_hostapd_ssid }}"
+#  - key: interface
+#    value: "{{ fp_hostapd_interface }}"
+
 fp_hostapd_rcconf: []
 #  - key: create_args_{{ fp_hostapd_interface }}
 #    value: wlanmode hostap country {{ fp_hostapd_country }}
